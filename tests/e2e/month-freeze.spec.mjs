@@ -51,10 +51,10 @@ const extract = () => {
     hreflang: [...document.querySelectorAll('link[rel="alternate"][hreflang]')]
       .map((l) => `${l.getAttribute('hreflang')} ${l.getAttribute('href')}`).sort(),
     h1: [...document.querySelectorAll('h1')].map(text),
-    headings: [...document.querySelectorAll('h2, h3')].filter((h) => !h.closest('[data-embed-section]')).map((h) => `${h.tagName} ${text(h)}`),
+    headings: [...document.querySelectorAll('h2, h3')].filter((h) => !h.closest('[data-embed-section], [data-reading-section]')).map((h) => `${h.tagName} ${text(h)}`),
     jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent),
-    // Naya section (Nov 2026, owner): sirf is ke links ki ijazat, baqi page pehle jaisa
-    links: [...document.querySelectorAll('a[href]')].filter((a) => !a.closest('[data-embed-section]'))
+    // Naye sections (embed Nov 2026, Further reading Dec 2026, owner): sirf in ke links ki ijazat, baqi page pehle jaisa
+    links: [...document.querySelectorAll('a[href]')].filter((a) => !a.closest('[data-embed-section], [data-reading-section]'))
       .map((a) => `${a.getAttribute('href')} | ${text(a)}`).sort(),
   };
 };

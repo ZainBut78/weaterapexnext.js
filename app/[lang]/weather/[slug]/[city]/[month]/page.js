@@ -13,6 +13,7 @@
 import { resolveCity, resolveMonth } from '../../resolve';
 import MonthGuide from '@/components/climate/MonthGuide';
 import RelatedArticles from '@/components/RelatedArticles';
+import FurtherReading from '@/components/climate/FurtherReading';
 import { countryPath } from '@/data/countries';
 import { pageMetadata } from '@/utils/seo';
 import { photoFromHistory } from '@/services/cityPhoto';
@@ -127,7 +128,12 @@ export default async function MonthPage({ params }) {
         years={yearsOf(data)}
         tags={city.tags}
         note={note}
-        related={<RelatedArticles city={city.slug} month={month.num} limit={3} />}
+        related={(
+          <>
+            <RelatedArticles city={city.slug} month={month.num} limit={3} />
+            <FurtherReading lang={lang} city={city.slug} month={month.num} row={rowFor(data.monthly_data, month.num)} />
+          </>
+        )}
         yearData={yearData}
         lang={lang}
       />

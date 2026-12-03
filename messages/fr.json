@@ -102,7 +102,7 @@
   },
   "about": {
     "metaTitle": "À propos",
-    "metaDescription": "Ce qu'est WeatherApex et comment nous évaluons la météo.",
+    "metaDescription": "360 Business Consultant, l’équipe derrière WeatherApex : nous créons des applications web, des API et des produits numériques, dont notre outil météo.",
     "badge": "À propos",
     "tagline": "Nous créons des produits numériques : les nôtres, et les vôtres.",
     "intro": "Un cabinet de conseil business et technologie à 360°. Nous développons nos propres produits numériques et créons des applications web pour les entreprises qui ont besoin d'un outil bien conçu, adapté à leurs exigences.",
@@ -235,7 +235,7 @@
   },
   "pricing": {
     "title": "Tarifs",
-    "metaDescription": "Offres et tarifs de WeatherApex.",
+    "metaDescription": "Les tarifs de WeatherApex arrivent bientôt. En attendant, le planificateur de voyage, la météo des événements et les guides climat sont sur le site.",
     "comingSoon": "Tarifs – bientôt disponibles"
   },
   "privacy": {
@@ -870,7 +870,7 @@
   },
   "guides": {
     "metaTitle": "Guides climat",
-    "metaDescription": "Guides climat mois par mois fondés sur 20 ans de données météo historiques.",
+    "metaDescription": "Guides climat mois par mois pour les villes du monde : températures, pluie, jours de pluie et soleil sur 20 ans de données, et la meilleure période.",
     "h1": "Guides climat des villes",
     "intro": "Découvrez les températures moyennes, les précipitations et les tendances météo des villes du monde entier",
     "status": {
@@ -903,7 +903,7 @@
   "blog": {
     "title": "Blog",
     "titlePage": "Blog – Page {page}",
-    "description": "Guides météo pour voyager, analyses du climat et conseils pour faire sa valise par WeatherApex.",
+    "description": "Guides météo de WeatherApex pour voyager : quand partir, que mettre dans sa valise et l’évolution du temps mois par mois, sur 20 ans de données.",
     "descriptionPage": "Guides météo pour voyager, analyses du climat et conseils pour faire sa valise par WeatherApex – page {page}.",
     "h1": "Le blog WeatherApex",
     "intro": "Analyses climatiques, guides de villes et conseils de voyage d'experts.",

@@ -8,9 +8,16 @@ import { UnitTemp } from '../UnitText';
 import UnitTempShort from '../UnitTempShort';
 import { intlHelpers } from './common';
 import { makeStory } from './story';
+import { wearBand } from '@/utils/monthWear';
+import { wintryBand } from '@/utils/climateMath';
 
 const h = intlHelpers('ja');
 const fit = (max, ...opts) => opts.find((o) => o.length <= max) || opts[opts.length - 1];
+// Japanese meta description: 100–120 characters (GSC/Bing audit, Dec 2026). Pehle range mein
+// wala option; koi nahi to pehla jo 120 se kam (chhota naam = chhoti description).
+const fitJa = (...opts) => opts.find((o) => o.length >= 100 && o.length <= 120) || fit(120, ...opts);
+// Meta ka 服装: page ke "What to wear" wala hi band (utils/monthWear), pehla item
+const WEAR_META = { winter: '冬用コート', cold: '暖かい上着と帽子', mild: '薄手の上着かセーター', warm: '軽くて通気性のよい服', hot: 'ゆったりして通気性のよい服' };
 const S = ({ children }) => <strong className="text-gray-900">{children}</strong>;
 
 const VERDICT = { Great: 'とても良い', Good: '良い', Fair: '普通', Poor: '不向き' };
@@ -362,9 +369,23 @@ const ja = {
   cityMeta: ({ cityN, x, best }) => ({
     title: fit(60, `${cityN}の天気と気温（月別）｜ベストシーズンはいつ？`, `${cityN}の月別の天気とベストシーズン`),
     imageTitle: `${cityN}の月別の天気`,
-    description: fit(160,
-      `${cityN}の月別の天気と気温。最も暑いのは${h.month(x.warmest?.month.num)}、雨が最も多いのは${h.month(x.wettest?.month.num)}。ベストシーズンは${h.list(best)}。20年間の平均データにもとづく気候ガイドです。`,
-      `${cityN}の月別の天気と気温。ベストシーズンは${h.list(best)}。20年間の平均データ。`),
+    description: (() => {
+      const c = (v) => `${h.n0(v)}℃`;
+      const hot = x.warmest ? `最も暑いのは${h.month(x.warmest.month.num)}（平均最高${c(x.warmest.row.avg_high)}）` : '';
+      const cool = x.coolest ? `最も涼しいのは${h.month(x.coolest.month.num)}（${c(x.coolest.row.avg_high)}）` : '';
+      const wet = x.wettest ? `雨が最も多いのは${h.month(x.wettest.month.num)}（${h.n0(x.wettest.row.avg_rainfall)}mm）` : '';
+      const facts = [hot, cool, wet].filter(Boolean).join('、');
+      const head = `${cityN}の月別の天気と気温。${facts ? `${facts}。` : ''}`;
+      const bestS = best?.length ? `ベストシーズンは${h.list(best)}。` : '';
+      const two = [hot, wet].filter(Boolean).join('、');
+      return fitJa(
+        `${head}${bestS}20年間の平均データにもとづく気候ガイドです。`,
+        `${head}${bestS}20年分の平均データです。`,
+        `${head}${bestS}`,
+        `${cityN}の月別の天気と気温。${two ? `${two}。` : ''}${bestS}20年間の平均データにもとづく気候ガイドです。`,
+        `${cityN}の月別の天気と気温。${bestS}20年間の平均データ。`,
+      );
+    })(),
   }),
   cityDataset: ({ cityN, place, years }) => ({
     name: `${cityN}の月別の天気：気候平均値 ${years.start}–${years.end}年`,
@@ -414,6 +435,8 @@ const ja = {
   },
   moreCities: (countryN) => `${countryN}のほかの都市の月別の天気`,
   weatherByMonth: '月別の天気',
+  // Trip Planner banner ki photo ka alt (Bing: alt="" missing gina, Dec 2026)
+  tripBannerAlt: (cityN) => `WeatherApexの旅行プランナーで${cityN}への旅行を計画`,
   ctaCityTitle: (cityN) => `${cityN}への旅行を計画中ですか？`,
   ctaCityText: '旅行の日程に合わせた、1日ごとの天気プランをチェックできます。',
   ctaCityButton: '旅行プランナーを使う',
@@ -423,12 +446,31 @@ const ja = {
     const t = (c) => (c == null ? '—' : `${h.n1(Math.round(c * 10) / 10)}℃`);
     const base = `${cityN}の${monthN}の天気と気温：平均最高気温${t(row?.avg_high)}、最低気温${t(row?.avg_low)}、雨の日${h.n1(row?.rainy_days)}日、日照は1日${h.n1(row?.sunshine_hours)}時間。`;
     const short = `${cityN}の${monthN}の天気と気温：平均最高気温${t(row?.avg_high)}、最低気温${t(row?.avg_low)}、雨の日${h.n1(row?.rainy_days)}日。`;
+    const MORE = '過去の記録・確率・持ち物リストも掲載。';
+    const V = `評価：${verdict ? VERDICT[verdict.label] : '—'}。`;
+    const hasT = typeof row?.avg_high === 'number' && typeof row?.avg_low === 'number';
+    const wear = hasT ? `服装は${WEAR_META[wearBand(row.avg_high, row.avg_low, wintryBand(row))]}が目安。` : '';
+    const rain = row?.avg_rainfall == null ? '' : `降水量${h.n0(row.avg_rainfall)}mm、`;
+    const hum = row?.humidity == null ? '' : `、湿度${h.n0(row.humidity)}%`;
+    const full = `${cityN}の${monthN}の天気と気温：平均最高気温${t(row?.avg_high)}、最低気温${t(row?.avg_low)}、${rain}雨の日${h.n1(row?.rainy_days)}日、日照は1日${h.n1(row?.sunshine_hours)}時間${hum}。`;
+    const noSun = `${cityN}の${monthN}の天気と気温：平均最高気温${t(row?.avg_high)}、最低気温${t(row?.avg_low)}、${rain}雨の日${h.n1(row?.rainy_days)}日。`;
     return {
       title: fit(60, `${cityN} ${monthN}の天気と気温：雨・服装・旅行のヒント`, `${cityN} ${monthN}の天気と気温`),
       imageTitle: `${cityN} ${monthN}の天気と気温`,
       kicker: countryN,
-      // Aakhri jumla = click ki wajah (Nov 2026); 160 se kam na ho to pehle verdict, phir dhoop hat-ti hai, phir purane variants
-      description: fit(159, `${base}評価：${verdict ? VERDICT[verdict.label] : '—'}。過去の記録・確率・持ち物リストも掲載。`, `${base}過去の記録・確率・持ち物リストも掲載。`, `${short}過去の記録・確率・持ち物リストも掲載。`, `${base}評価：${verdict ? VERDICT[verdict.label] : '—'}。`, base),
+      // 100–120 characters (Dec 2026, owner): asal data + 服装 + 評価 + aakhri jumla. Lamba ho to
+      // pehle verdict, phir dhoop, phir 服装 hat-ta hai; aakhri jumla sab se baad mein.
+      description: fitJa(
+        `${full}${wear}${V}${MORE}`,
+        `${full}${wear}${MORE}`,
+        `${noSun}${wear}${MORE}`,
+        `${full}${MORE}`,
+        `${noSun}${MORE}`,
+        `${base}${MORE}`,
+        `${short}${MORE}`,
+        `${short}${V}`,
+        short,
+      ),
     };
   },
   monthDataset: ({ cityN, place, monthN, years }) => ({
@@ -492,11 +534,20 @@ const ja = {
     </>
   ),
 
-  countryMeta: ({ countryN, n }) => ({
+  countryMeta: ({ countryN, n, cityNames = [] }) => ({
     absoluteTitle: fit(60, `${countryN}のベストシーズン：月別の天気と気候`, `${countryN}のベストシーズン`),
-    description: fit(160,
-      `${countryN}のベストシーズンはいつ？${n}都市の月別の気候（気温・雨・日照）と旅行におすすめの時期を、20年分の気象データから紹介します。`,
-      `${countryN}のベストシーズンと、${n}都市の月別の気候。`),
+    // Page ki list ke pehle 3 shehar (Dec 2026): 100–120 characters
+    description: (() => {
+      const names = (k) => (cityNames.length ? `${cityNames.slice(0, k).join('、')}${n > k ? 'など' : 'の'}` : '');
+      const tail = '月別の気候（気温・雨・日照）と旅行におすすめの時期を、20年分の気象データから紹介します。都市ごとの12か月の天気を比べて、旅行の計画にお役立てください。';
+      return fitJa(
+        `${countryN}のベストシーズンはいつ？${names(3)}${n}都市の${tail}`,
+        `${countryN}のベストシーズンはいつ？${names(2)}${n}都市の${tail}`,
+        `${countryN}のベストシーズンはいつ？${names(1)}${n}都市の${tail}`,
+        `${countryN}のベストシーズンはいつ？${n}都市の${tail}`,
+        `${countryN}のベストシーズンと、${n}都市の月別の気候。`,
+      );
+    })(),
     kicker: '月別・都市別の天気',
   }),
   countryH1: (countryN) => <>{countryN}のベストシーズン：都市別・月別の天気</>,

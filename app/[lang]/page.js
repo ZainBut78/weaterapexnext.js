@@ -19,6 +19,7 @@ import FeaturesSection from '@/components/FeaturesSection';
 import ApexWorkflow from '@/components/ApexWorkflow';
 import Article from '@/components/Article';
 import Footer from '@/components/Footer';
+import SeasonalPicks from '@/components/SeasonalPicks';
 import { pageMetadata, SITE_NAME, SITE_URL } from '@/utils/seo';
 import JsonLd, { ORGANIZATION } from '@/components/JsonLd';
 import { QueryClient, dehydrate, HydrationBoundary } from '@tanstack/react-query';
@@ -89,6 +90,8 @@ export default async function HomePage({ params }) {
           </HydrationBoundary>
           <PopularDestinations />
         </ClientMessages>
+        {/* Mahine ke hisaab se badalta hai (Dec 2026): abhi + agle 2 mahine, ISR */}
+        <SeasonalPicks lang={lang} />
         <FeaturesSection />
         <ApexWorkflow />
         <Article />

@@ -83,6 +83,8 @@ const en = {
   },
   moreCities: (countryN) => `More ${countryN} cities by month`,
   weatherByMonth: 'Weather by month',
+  // Trip Planner banner ki photo ka alt (Bing: alt="" missing gina, Dec 2026)
+  tripBannerAlt: (cityN) => `Plan your trip to ${cityN} with the WeatherApex Trip Planner`,
   ctaCityTitle: (cityN) => `Planning a trip to ${cityN}?`,
   ctaCityText: 'Get a day-by-day weather plan for your exact travel dates.',
   ctaCityButton: 'Use our Trip Planner',

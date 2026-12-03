@@ -22,7 +22,7 @@ import { backendDownError } from '@/services/serverApi';
 import { localePath } from '@/i18n/config';
 import { currentLang, getT } from '@/i18n/server';
 import ClientMessages from '@/i18n/ClientMessages';
-import { countryName } from '@/i18n/places';
+import { cityName, countryName } from '@/i18n/places';
 import { climateText } from '@/components/climate/text';
 
 export const revalidate = 86400;
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }) {
 
   if (r.kind === 'country') {
     const n = r.list.length;
-    const meta = climateText(lang).countryMeta({ countryN: countryName(lang, r.country), country: r.country, n });
+    const meta = climateText(lang).countryMeta({ countryN: countryName(lang, r.country), country: r.country, n, cityNames: r.list.slice(0, 3).map((c) => cityName(lang, c)) });
     return pageMetadata({
       // English: `title` (+ " — WeatherApex"); doosri zabanein poora absoluteTitle de sakti hain
       ...(meta.absoluteTitle ? { absoluteTitle: meta.absoluteTitle } : { title: meta.title }),

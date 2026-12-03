@@ -102,7 +102,7 @@
   },
   "about": {
     "metaTitle": "Über uns",
-    "metaDescription": "Was WeatherApex ist und wie wir das Wetter bewerten.",
+    "metaDescription": "360 Business Consultant, das Team hinter WeatherApex: Wir entwickeln Web-Apps, APIs und digitale Produkte und betreiben unser eigenes Wetter-Tool.",
     "badge": "Über uns",
     "tagline": "Wir entwickeln digitale Produkte – unsere eigenen und Ihre.",
     "intro": "Eine 360°-Beratung für Business und Technologie. Wir entwickeln eigene digitale Produkte und bauen Webanwendungen für Unternehmen, die etwas Solides nach ihren eigenen Anforderungen brauchen.",
@@ -235,7 +235,7 @@
   },
   "pricing": {
     "title": "Preise",
-    "metaDescription": "WeatherApex Tarife und Preise.",
+    "metaDescription": "Die Preise von WeatherApex folgen in Kürze. Bis dahin stehen Reiseplaner, Wettercheck für Events und Klimaguides Monat für Monat auf der Seite bereit.",
     "comingSoon": "Preise – demnächst verfügbar"
   },
   "privacy": {
@@ -870,7 +870,7 @@
   },
   "guides": {
     "metaTitle": "Klimaguides",
-    "metaDescription": "Klimaguides Monat für Monat auf Basis von 20 Jahren historischer Wetterdaten.",
+    "metaDescription": "Klimaguides für Städte weltweit, Monat für Monat: Temperaturen, Niederschlag, Regentage und Sonnenstunden aus 20 Jahren Daten und die beste Reisezeit.",
     "h1": "Klimaguides für Städte",
     "intro": "Entdecken Sie Durchschnittstemperaturen, Niederschläge und Wettermuster für Städte auf der ganzen Welt",
     "status": {
@@ -903,7 +903,7 @@
   "blog": {
     "title": "Blog",
     "titlePage": "Blog – Seite {page}",
-    "description": "Reisewetter-Guides, Klima-Analysen und Packtipps von WeatherApex.",
+    "description": "Reisewetter-Guides von WeatherApex: beste Reisezeit, Packtipps und wie sich das Wetter Monat für Monat ändert, auf Basis von 20 Jahren Klimadaten.",
     "descriptionPage": "Reisewetter-Guides, Klima-Analysen und Packtipps von WeatherApex – Seite {page}.",
     "h1": "Der WeatherApex-Blog",
     "intro": "Klima-Einblicke, Städteguides und Reisetipps von Experten.",

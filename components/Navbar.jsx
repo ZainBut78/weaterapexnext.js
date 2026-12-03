@@ -73,7 +73,7 @@ const Navbar = () => {
 
         {/* Logo Section */}
         <NavLink to="/" className="flex items-center gap-2 cursor-pointer select-none shrink-0">
-          <BrandLogo variant="mark" alt="" className="h-11 lg:h-14 w-auto" />
+          <BrandLogo variant="mark" alt="WeatherApex" className="h-11 lg:h-14 w-auto" />
           <span className="text-xl lg:text-2xl font-extrabold tracking-tight">
             <span className="text-[#002244]">Weather</span><span className="text-[#0088e6]">Apex</span>
           </span>

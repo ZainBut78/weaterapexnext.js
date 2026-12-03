@@ -102,7 +102,7 @@
   },
   "about": {
     "metaTitle": "Chi siamo",
-    "metaDescription": "Cos'è WeatherApex e come valutiamo il meteo.",
+    "metaDescription": "360 Business Consultant, il team dietro WeatherApex: sviluppiamo web app, API e prodotti digitali e gestiamo il nostro strumento per il meteo.",
     "badge": "Chi siamo",
     "tagline": "Creiamo prodotti digitali: i nostri e i vostri.",
     "intro": "Una consulenza business e tecnologica a 360°. Sviluppiamo prodotti digitali nostri e realizziamo applicazioni web per aziende che hanno bisogno di qualcosa di fatto bene, su misura per le loro esigenze.",
@@ -235,7 +235,7 @@
   },
   "pricing": {
     "title": "Prezzi",
-    "metaDescription": "Piani e prezzi di WeatherApex.",
+    "metaDescription": "I prezzi di WeatherApex arriveranno presto. Nel frattempo trovi sul sito il pianificatore di viaggio, il meteo per eventi e le guide sul clima.",
     "comingSoon": "Prezzi – in arrivo"
   },
   "privacy": {
@@ -870,7 +870,7 @@
   },
   "guides": {
     "metaTitle": "Guide sul clima",
-    "metaDescription": "Guide sul clima mese per mese basate su 20 anni di dati meteo storici.",
+    "metaDescription": "Guide sul clima mese per mese per città di tutto il mondo: temperature, pioggia, giorni di pioggia e sole da 20 anni di dati e il periodo migliore.",
     "h1": "Guide sul clima delle città",
     "intro": "Scopri temperature medie, precipitazioni e andamento del meteo nelle città di tutto il mondo",
     "status": {
@@ -903,7 +903,7 @@
   "blog": {
     "title": "Blog",
     "titlePage": "Blog – Pagina {page}",
-    "description": "Guide meteo per viaggiare, analisi del clima e consigli su cosa mettere in valigia da WeatherApex.",
+    "description": "Guide meteo di WeatherApex per viaggiare: quando partire, cosa mettere in valigia e come cambia il tempo mese per mese, con 20 anni di dati sul clima.",
     "descriptionPage": "Guide meteo per viaggiare, analisi del clima e consigli su cosa mettere in valigia da WeatherApex – pagina {page}.",
     "h1": "Il blog di WeatherApex",
     "intro": "Approfondimenti sul clima, guide alle città e consigli di viaggio degli esperti.",

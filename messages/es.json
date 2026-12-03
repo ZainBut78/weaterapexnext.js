@@ -102,7 +102,7 @@
   },
   "about": {
     "metaTitle": "Quiénes somos",
-    "metaDescription": "Qué es WeatherApex y cómo puntuamos el tiempo.",
+    "metaDescription": "360 Business Consultant, el equipo detrás de WeatherApex: creamos aplicaciones web, API y productos digitales, como nuestra herramienta del tiempo.",
     "badge": "Quiénes somos",
     "tagline": "Creamos productos digitales: los nuestros y los tuyos.",
     "intro": "Una consultora de negocio y tecnología de 360°. Desarrollamos nuestros propios productos digitales y creamos aplicaciones web para empresas que necesitan algo bien hecho y a la medida de sus requisitos.",
@@ -235,7 +235,7 @@
   },
   "pricing": {
     "title": "Precios",
-    "metaDescription": "Planes y precios de WeatherApex.",
+    "metaDescription": "Los precios de WeatherApex llegarán pronto. Mientras tanto, el planificador de viajes, el tiempo para eventos y las guías del clima están en la web.",
     "comingSoon": "Precios: próximamente"
   },
   "privacy": {
@@ -870,7 +870,7 @@
   },
   "guides": {
     "metaTitle": "Guías del clima",
-    "metaDescription": "Guías del clima mes a mes basadas en 20 años de datos meteorológicos históricos.",
+    "metaDescription": "Guías del clima mes a mes para ciudades de todo el mundo: temperaturas, lluvia, días de lluvia y sol con 20 años de datos, y la mejor época para ir.",
     "h1": "Guías del clima por ciudad",
     "intro": "Descubre temperaturas medias, precipitaciones y patrones del tiempo de ciudades de todo el mundo",
     "status": {
@@ -903,7 +903,7 @@
   "blog": {
     "title": "Blog",
     "titlePage": "Blog – Página {page}",
-    "description": "Guías del tiempo para viajar, análisis del clima y consejos para hacer la maleta de WeatherApex.",
+    "description": "Guías del tiempo de WeatherApex para viajar: cuándo ir, qué llevar en la maleta y cómo cambia el tiempo mes a mes, con 20 años de datos del clima.",
     "descriptionPage": "Guías del tiempo para viajar, análisis del clima y consejos para hacer la maleta de WeatherApex – página {page}.",
     "h1": "El blog de WeatherApex",
     "intro": "Claves del clima, guías de ciudades y consejos de viaje de expertos.",

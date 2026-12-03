@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }) {
   const furtherReading = data.further_reading || [];
   const sources = data.sources || [];
   const featuredAlt = data.featured_image_alt || title;
-  const { html: contentHtml, toc } = prepareBlogHtml(content);
+  const { html: contentHtml, toc } = prepareBlogHtml(content, { fallbackAlt: title });
   // Backend round B4: article ke linked shehar — sirf whitelist wale (unke
   // apne pages hain). Purana backend `cities` na bheje → [] (box nahi).
   // Registry (static + DB ke mukammal shehar) — jin ka page hai

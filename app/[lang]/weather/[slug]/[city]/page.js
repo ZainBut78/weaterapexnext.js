@@ -12,6 +12,7 @@
 import { resolveCity } from '../resolve';
 import CityByMonth from '@/components/climate/CityByMonth';
 import RelatedArticles from '@/components/RelatedArticles';
+import FurtherReading from '@/components/climate/FurtherReading';
 import { countryPath } from '@/data/countries';
 import { pageMetadata } from '@/utils/seo';
 import { photoFromHistory } from '@/services/cityPhoto';
@@ -86,7 +87,12 @@ export default async function CityByMonthPage({ params }) {
         years={yearsOf(data)}
         geo={city}
         tripHref={`/trip-planner?city=${city.slug}`}
-        related={<RelatedArticles city={city.slug} limit={3} />}
+        related={(
+          <>
+            <RelatedArticles city={city.slug} limit={3} />
+            <FurtherReading lang={p.lang} city={city.slug} />
+          </>
+        )}
         lang={p.lang}
       />
     </ClientMessages>

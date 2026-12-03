@@ -422,6 +422,8 @@ const es = {
   },
   moreCities: (countryN, country) => `Más ciudades ${deK(country)} mes a mes`,
   weatherByMonth: 'Tiempo mes a mes',
+  // Trip Planner banner ki photo ka alt (Bing: alt="" missing gina, Dec 2026)
+  tripBannerAlt: (cityN) => `Planifica tu viaje a ${cityN} con el planificador de viajes de WeatherApex`,
   ctaCityTitle: (cityN) => `¿Planeas un viaje a ${cityN}?`,
   ctaCityText: 'Obtén un plan del tiempo día a día para las fechas exactas de tu viaje.',
   ctaCityButton: 'Usar el planificador de viajes',

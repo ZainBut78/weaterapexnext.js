@@ -102,7 +102,7 @@
   },
   "about": {
     "metaTitle": "About",
-    "metaDescription": "What WeatherApex is and how we score weather.",
+    "metaDescription": "Meet 360 Business Consultant, the team behind WeatherApex. We build custom web apps, APIs and digital products, and run our own weather planning tool.",
     "badge": "About us",
     "tagline": "We build digital products — ours, and yours.",
     "intro": "A 360° business and technology consultancy. We build our own digital products, and we build web applications for companies who need something made properly to their own requirements.",
@@ -235,7 +235,7 @@
   },
   "pricing": {
     "title": "Pricing",
-    "metaDescription": "WeatherApex plans and pricing.",
+    "metaDescription": "WeatherApex pricing is coming soon. Until then, the Trip Planner, event weather checks and month-by-month climate guides are available on the site.",
     "comingSoon": "Pricing — Coming Soon"
   },
   "privacy": {
@@ -870,7 +870,7 @@
   },
   "guides": {
     "metaTitle": "Climate Guides",
-    "metaDescription": "Month-by-month climate guides built on 20 years of historical weather data.",
+    "metaDescription": "Month-by-month climate guides for cities worldwide: temperatures, rainfall, rainy days and sunshine from 20 years of data, and the best time to visit.",
     "h1": "City Climate Guides",
     "intro": "Explore average temperatures, rainfall, and weather patterns for cities around the world",
     "status": {
@@ -903,7 +903,7 @@
   "blog": {
     "title": "Blog",
     "titlePage": "Blog — Page {page}",
-    "description": "Travel weather guides, climate breakdowns and packing advice from WeatherApex.",
+    "description": "Travel weather guides from WeatherApex: when to go, what to pack and how the weather changes month by month, based on 20 years of climate data.",
     "descriptionPage": "Travel weather guides, climate breakdowns and packing advice from WeatherApex — page {page}.",
     "h1": "The WeatherApex Blog",
     "intro": "Climate insights, city guides, and expert travel tips.",

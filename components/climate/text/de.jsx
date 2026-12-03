@@ -419,6 +419,8 @@ const de = {
   },
   moreCities: (countryN, country) => `Weitere Städte ${inCountry('de', country)} nach Monaten`,
   weatherByMonth: 'Wetter nach Monaten',
+  // Trip Planner banner ki photo ka alt (Bing: alt="" missing gina, Dec 2026)
+  tripBannerAlt: (cityN) => `Reise nach ${cityN} mit dem WeatherApex Reiseplaner planen`,
   ctaCityTitle: (cityN) => `Sie planen eine Reise nach ${cityN}?`,
   ctaCityText: 'Holen Sie sich einen Wetterplan Tag für Tag für Ihre genauen Reisedaten.',
   ctaCityButton: 'Zum Reiseplaner',

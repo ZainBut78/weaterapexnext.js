@@ -16,6 +16,10 @@ import JsonLd, { breadcrumbs } from '@/components/JsonLd';
 import { getCityRegistry } from '@/services/cityRegistry';
 import { REGIONS, COUNTRIES, countryPath } from '@/data/countries';
 import { pageMetadata } from '@/utils/seo';
+import SeasonalPicks from '@/components/SeasonalPicks';
+
+// ISR: registry 1 ghanta; "Where to go in <Month>" bhi isi ke saath naye mahine par (Dec 2026)
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -65,6 +69,8 @@ export default async function WeatherHub({ params }) {
           </p>
         </div>
       </div>
+
+      <SeasonalPicks lang={lang} />
 
       <div className="max-w-6xl mx-auto px-4 py-10 space-y-10">
         {groups.map((g) => (

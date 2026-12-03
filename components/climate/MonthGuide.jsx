@@ -385,7 +385,7 @@ export default function MonthGuide({ yearData, data, city, country, month: month
         <section className="relative overflow-hidden bg-gradient-to-r from-[#0077b6] to-[#00a8e8] rounded-2xl p-8 sm:p-10 text-center text-white">
           {photo && (
             <>
-              <img src={pexelsSized(photo, 1280)} srcSet={pexelsSrcSet(photo, [640, 960, 1280])} sizes="(min-width: 1152px) 1088px, 100vw" alt="" aria-hidden="true" width={1280} height={720} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={pexelsSized(photo, 1280)} srcSet={pexelsSrcSet(photo, [640, 960, 1280])} sizes="(min-width: 1152px) 1088px, 100vw" alt={L.tripBannerAlt(cityN)} width={1280} height={720} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#001528]/85 via-[#001528]/70 to-[#001528]/70" />
             </>
           )}

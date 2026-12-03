@@ -346,8 +346,7 @@ export default function CityByMonth({ data, city, country, photo, crumbs, monthH
                   src={pexelsSized(photo, 1280)}
                   srcSet={pexelsSrcSet(photo, [640, 960, 1280])}
                   sizes="(min-width: 1152px) 1088px, 100vw"
-                  alt=""
-                  aria-hidden="true"
+                  alt={L.tripBannerAlt(cityN)}
                   width={1280}
                   height={720}
                   loading="lazy"

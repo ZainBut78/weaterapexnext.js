@@ -13,12 +13,16 @@ import { SITE_URL } from '@/utils/seo';
 // Search Console crawl stats: Googlebot ki 84% requests inhi par (crawl
 // budget zaya). Page ka HTML URL (bina _rsc) allow hi rehta hai; JS/CSS
 // (/_next/static) block NAHI. (SEO fixes, Oct 2026)
+const EMBED_DISALLOW = ['/embed/', '/de/embed/', '/it/embed/', '/ja/embed/', '/fr/embed/', '/es/embed/'];
+
 export default function robots() {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/*?_rsc=', '/*&_rsc='],
+      // Embed widgets (Dec 2026): noindex pages, sirf iframe ke liye — crawl budget zaya na ho.
+      // Har zaban alag likhi (wildcard nahi). /weather-widget (landing) allow hi hai.
+      disallow: ['/api/', '/*?_rsc=', '/*&_rsc=', ...EMBED_DISALLOW],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

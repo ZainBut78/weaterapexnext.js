@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 const en = {
   metaTitle: 'Free weather widget for travel blogs',
-  metaDescription: 'Free climate widget for travel blogs: 20-year monthly averages for any city or month, in 6 languages. No ads, no cookies, no JavaScript. Copy the code and paste.',
+  metaDescription: 'Free climate widget for travel blogs: 20-year monthly averages for any city or month, in 6 languages. No ads, no cookies, no JavaScript.',
   h1: 'Free weather widget for travel blogs',
   intro: 'Show your readers what the weather is really like before they book. The widget gives 20-year monthly averages for a city, or for one month in that city, and fits into any article.',
   showsTitle: 'What the widget shows',
@@ -41,7 +41,7 @@ const en = {
 
 const de = {
   metaTitle: 'Kostenloses Wetter-Widget für Reiseblogs',
-  metaDescription: 'Kostenloses Klima-Widget für Reiseblogs: Monatswerte aus 20 Jahren für jede Stadt und jeden Monat, in 6 Sprachen. Ohne Werbung, Cookies und JavaScript. Code kopieren, einfügen.',
+  metaDescription: 'Kostenloses Klima-Widget für Reiseblogs: Monatswerte aus 20 Jahren für jede Stadt und jeden Monat, in 6 Sprachen. Ohne Werbung, Cookies und JavaScript.',
   h1: 'Kostenloses Wetter-Widget für Reiseblogs',
   intro: 'Zeigen Sie Ihren Lesern, wie das Wetter wirklich ist, bevor sie buchen. Das Widget zeigt Monatsmittel aus 20 Jahren für eine Stadt oder für einen Monat in dieser Stadt und passt in jeden Artikel.',
   showsTitle: 'Was das Widget zeigt',
@@ -77,7 +77,7 @@ const de = {
 
 const fr = {
   metaTitle: 'Widget météo gratuit pour blogs de voyage',
-  metaDescription: 'Widget climat gratuit pour blogs de voyage : moyennes mensuelles sur 20 ans pour chaque ville et chaque mois, en 6 langues. Sans pub, sans cookies, sans JavaScript.',
+  metaDescription: 'Widget climat gratuit pour blogs de voyage : moyennes mensuelles sur 20 ans par ville et par mois, en 6 langues. Sans pub, sans cookies, sans JavaScript.',
   h1: 'Widget météo gratuit pour blogs de voyage',
   intro: 'Montrez à vos lecteurs le temps qu’il fait vraiment avant qu’ils réservent. Le widget donne les moyennes mensuelles sur 20 ans pour une ville, ou pour un mois dans cette ville, et s’intègre à n’importe quel article.',
   showsTitle: 'Ce que montre le widget',
@@ -113,7 +113,7 @@ const fr = {
 
 const it = {
   metaTitle: 'Widget meteo gratuito per blog di viaggio',
-  metaDescription: 'Widget sul clima gratuito per blog di viaggio: medie mensili di 20 anni per ogni città e ogni mese, in 6 lingue. Senza pubblicità, cookie né JavaScript. Copia e incolla.',
+  metaDescription: 'Widget sul clima gratuito per blog di viaggio: medie mensili di 20 anni per ogni città e ogni mese, in 6 lingue. Senza pubblicità, cookie né JavaScript.',
   h1: 'Widget meteo gratuito per blog di viaggio',
   intro: 'Mostra ai tuoi lettori com’è davvero il tempo prima che prenotino. Il widget riporta le medie mensili di 20 anni per una città, o per un mese in quella città, e si adatta a qualsiasi articolo.',
   showsTitle: 'Cosa mostra il widget',
@@ -149,7 +149,7 @@ const it = {
 
 const es = {
   metaTitle: 'Widget del tiempo gratis para blogs de viajes',
-  metaDescription: 'Widget del clima gratis para blogs de viajes: medias mensuales de 20 años para cualquier ciudad o mes, en 6 idiomas. Sin anuncios, cookies ni JavaScript. Copia y pega.',
+  metaDescription: 'Widget del clima gratis para blogs de viajes: medias mensuales de 20 años para cualquier ciudad o mes, en 6 idiomas. Sin anuncios, cookies ni JavaScript.',
   h1: 'Widget del tiempo gratis para blogs de viajes',
   intro: 'Muestra a tus lectores qué tiempo hace de verdad antes de que reserven. El widget da las medias mensuales de 20 años de una ciudad, o de un mes en esa ciudad, y encaja en cualquier artículo.',
   showsTitle: 'Qué muestra el widget',
