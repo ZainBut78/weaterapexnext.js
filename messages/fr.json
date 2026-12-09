@@ -342,6 +342,7 @@
       "one": "Trop de tentatives, réessayez dans {count} minute.",
       "other": "Trop de tentatives, réessayez dans {count} minutes."
     },
+    "signupLimitIp": "Trop de nouveaux comptes depuis ce réseau aujourd'hui. Veuillez réessayer demain.",
     "loginFailed": "Échec de la connexion. Veuillez réessayer.",
     "googleSignInFailed": "La connexion avec Google a échoué. Veuillez réessayer.",
     "welcomeBack": "Bon retour parmi nous",

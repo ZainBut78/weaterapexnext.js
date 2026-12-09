@@ -11,7 +11,7 @@
 //  Hadd har server process ki apni memory mein (/api/places/open jaisi).
 // ─────────────────────────────────────────────────────────────
 import { clientIp } from '@/utils/clientIp';
-import { createRateLimiter, DEFAULT_PER_MINUTE, matchSiteRoute, perMinuteFromEnv, pickParams } from '@/utils/siteBff';
+import { createRateLimiter, DEFAULT_PER_MINUTE, isGateRejection, matchSiteRoute, perMinuteFromEnv, pickParams } from '@/utils/siteBff';
 
 const API_INTERNAL_URL = (process.env.API_INTERNAL_URL || 'http://127.0.0.1:8000/api').replace(/\/+$/, '');
 const FEATURE_TIMEOUT_MS = 45000;   // trip plan kai din ka forecast laata hai
@@ -60,8 +60,15 @@ export async function GET(request, { params }) {
     return reply({ error: 'Service temporarily unavailable. Please try again.', code: 'backend_unavailable' }, 503);
   }
 
+  const body = await res.text();
+  // Django gate (SITE_API_REQUIRE_INTERNAL_KEY) ka 401 = hamari server key ghalat / gayab, user ka
+  // masla nahi. Browser ka apiClient 401 par login session saaf kar deta — is liye 503 (Dec 2026).
+  if (isGateRejection(res.status, body)) {
+    console.error('site BFF: backend rejected the internal key (check BACKEND_INTERNAL_KEY)');
+    return reply({ error: 'Service temporarily unavailable. Please try again.', code: 'backend_unavailable' }, 503);
+  }
   const retryAfter = res.headers.get('retry-after');
-  return new Response(await res.text(), {
+  return new Response(body, {
     status: res.status,
     headers: {
       'Content-Type': res.headers.get('content-type') || 'application/json',

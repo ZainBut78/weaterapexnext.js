@@ -65,3 +65,13 @@ export function perMinuteFromEnv(value, fallback) {
   const n = Number(value);
   return Number.isInteger(n) && n > 0 ? n : fallback;
 }
+
+/** Django ke website gate ka 401 (sirf `site_api_private`)? Asal 401 (jaise JWT) nahi chhoota. */
+export function isGateRejection(status, body) {
+  if (status !== 401) return false;
+  try {
+    return JSON.parse(body)?.code === 'site_api_private';
+  } catch {
+    return false;
+  }
+}

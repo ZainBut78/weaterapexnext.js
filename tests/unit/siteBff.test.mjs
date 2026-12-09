@@ -2,7 +2,7 @@
 // Chalana:  node --test tests/unit/siteBff.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRateLimiter, matchSiteRoute, perMinuteFromEnv, pickParams, SITE_ROUTES } from '../../utils/siteBff.js';
+import { createRateLimiter, isGateRejection, matchSiteRoute, perMinuteFromEnv, pickParams, SITE_ROUTES } from '../../utils/siteBff.js';
 
 const params = (s) => new URLSearchParams(s);
 
@@ -80,4 +80,12 @@ test('rate limit: old entries are dropped, memory stays bounded', () => {
 test('env values: bad ones use the default', () => {
   assert.equal(perMinuteFromEnv('50', 120), 50);
   for (const v of [undefined, '', 'abc', '0', '-5', '1.5']) assert.equal(perMinuteFromEnv(v, 120), 120, String(v));
+});
+
+test('gate 401 (site_api_private) becomes 503 in the BFF; other 401s pass through', () => {
+  assert.equal(isGateRejection(401, JSON.stringify({ code: 'site_api_private' })), true);
+  assert.equal(isGateRejection(401, JSON.stringify({ code: 'token_not_valid' })), false);
+  assert.equal(isGateRejection(401, 'not json'), false);
+  assert.equal(isGateRejection(403, JSON.stringify({ code: 'site_api_private' })), false);
+  assert.equal(isGateRejection(200, JSON.stringify({ code: 'site_api_private' })), false);
 });

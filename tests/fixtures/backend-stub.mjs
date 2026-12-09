@@ -1,14 +1,15 @@
 // Local only: Next aur local Django ke beech proxy, outage aur data badlao simulate karne ke liye.
-// Sirf 127.0.0.1:8000 ko forward karta hai. Live site ya Open-Meteo se koi talluq nahi.
+// Sirf local Django ko forward karta hai (127.0.0.1:8000; STUB_UPSTREAM_PORT se doosra port). Live site ya Open-Meteo se koi talluq nahi.
 //   POST /__set {"mode":"ok|down|slow|500","delayMs":4000,"dropSummarySlugs":["baku"],"historyBump":{"slug":3}}
 //   GET  /__stats  → kitni requests aayin
 import http from 'node:http';
 
 const state = { mode: 'ok', delayMs: 4000, dropSummarySlugs: [], historyBump: {} };
 let hits = 0;
+const UP = Number(process.env.STUB_UPSTREAM_PORT) || 8000;
 
 function forward(req, res, transform) {
-  const up = http.request({ host: '127.0.0.1', port: 8000, path: req.url, method: req.method, headers: { ...req.headers, host: '127.0.0.1:8000', 'accept-encoding': 'identity' } }, (r) => {
+  const up = http.request({ host: '127.0.0.1', port: UP, path: req.url, method: req.method, headers: { ...req.headers, host: `127.0.0.1:${UP}`, 'accept-encoding': 'identity' } }, (r) => {
     const chunks = [];
     r.on('data', (c) => chunks.push(c));
     r.on('end', () => {

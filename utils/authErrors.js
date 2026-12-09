@@ -12,6 +12,11 @@
 export function authErrorMessage(err, fallback, t, lang) {
   const res = err?.response;
   if (res?.status === 429) {
+    // Naye accounts per IP per din (API security STEP 3, Dec 2026): retry_after aadhi raat
+    // tak hota hai — "600 minutes" ki jagah saaf paigham. Login/OTP throttle waise hi.
+    if (res.data?.code === 'signup_limit_ip') {
+      return t ? t('auth.signupLimitIp') : 'Too many new accounts from this network today. Please try again tomorrow.';
+    }
     const secs = Number(res.data?.retry_after) || Number(res.headers?.['retry-after']) || 60;
     const mins = Math.max(1, Math.ceil(secs / 60));
     if (t) return t('auth.tooMany', { count: mins });

@@ -342,6 +342,7 @@
       "one": "Too many attempts, try again in {count} minute.",
       "other": "Too many attempts, try again in {count} minutes."
     },
+    "signupLimitIp": "Too many new accounts from this network today. Please try again tomorrow.",
     "loginFailed": "Login failed. Please try again.",
     "googleSignInFailed": "Google sign-in failed. Please try again.",
     "welcomeBack": "Welcome back",

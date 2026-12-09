@@ -342,6 +342,7 @@
       "one": "Demasiados intentos, vuelve a intentarlo en {count} minuto.",
       "other": "Demasiados intentos, vuelve a intentarlo en {count} minutos."
     },
+    "signupLimitIp": "Demasiadas cuentas nuevas desde esta red hoy. Vuelve a intentarlo mañana.",
     "loginFailed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
     "googleSignInFailed": "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
     "welcomeBack": "Hola de nuevo",

@@ -342,6 +342,7 @@
       "one": "Zu viele Versuche – bitte in {count} Minute erneut versuchen.",
       "other": "Zu viele Versuche – bitte in {count} Minuten erneut versuchen."
     },
+    "signupLimitIp": "Heute wurden zu viele neue Konten aus diesem Netzwerk erstellt. Bitte versuchen Sie es morgen erneut.",
     "loginFailed": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "googleSignInFailed": "Anmeldung mit Google fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "welcomeBack": "Willkommen zurück",

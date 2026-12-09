@@ -342,6 +342,7 @@
       "one": "Troppi tentativi, riprova tra {count} minuto.",
       "other": "Troppi tentativi, riprova tra {count} minuti."
     },
+    "signupLimitIp": "Troppi nuovi account da questa rete oggi. Riprova domani.",
     "loginFailed": "Accesso non riuscito. Riprova.",
     "googleSignInFailed": "Accesso con Google non riuscito. Riprova.",
     "welcomeBack": "Bentornato",
