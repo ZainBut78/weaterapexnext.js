@@ -13,6 +13,7 @@ import { pageMetadata } from '@/utils/seo';
 import { getT } from '@/i18n/server';
 import ClientMessages from '@/i18n/ClientMessages';
 import ToolGuide from '@/components/tools/ToolGuide';
+import FreeLimitModal from '@/components/FreeLimitModal';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -28,7 +29,7 @@ export default async function TripPlannerPage({ params }) {
       <Navbar />
       {/* Ek <main> landmark — Navbar/Footer bahar (a11y Task 7) */}
       <main>
-      <ClientMessages lang={lang} ns={['trip', 'cityNeeded', 'weather', 'wx']}>
+      <ClientMessages lang={lang} ns={['trip', 'cityNeeded', 'weather', 'wx', 'errors', 'freeLimit']}>
       <TripPlannerTool
         intro={
           <div className="text-center mb-8">
@@ -37,6 +38,7 @@ export default async function TripPlannerPage({ params }) {
           </div>
         }
       />
+      <FreeLimitModal />
       </ClientMessages>
       {/* Tool ke neeche server content (Nov 2026) — tool waisa hi */}
       <ToolGuide kind="trip" lang={lang} />

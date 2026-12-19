@@ -16,7 +16,9 @@ import FurtherReading from '@/components/climate/FurtherReading';
 import { countryPath } from '@/data/countries';
 import { pageMetadata } from '@/utils/seo';
 import { photoFromHistory } from '@/services/cityPhoto';
-import { requireHistory, yearsOf } from '@/services/history';
+import { getClimateSummary, requireHistory, yearsOf } from '@/services/history';
+import { getCountry } from '@/data/countries';
+import { cityFacts, peakMonths, pickNeighbours } from '@/utils/cityInsights';
 import { incompleteRobots } from '@/utils/robots';
 import { bestMonths, yearExtremes } from '@/utils/climateMath';
 import { getT } from '@/i18n/server';
@@ -66,6 +68,19 @@ export default async function CityByMonthPage({ params }) {
     .filter((c) => c.slug !== city.slug)
     .map((c) => ({ slug: c.slug, name: c.name, names: c.names, href: reg.cityPath(c.slug) }));
 
+  // SEO recovery (Dec 2026): 2–3 qareeb shehar (pehle usi mulk ke) — un ka data EK
+  // climate-summary call mein (sirf DB, 24 h cache). Na mile → block nahi dikhta.
+  const near = pickNeighbours(city, reg.cities, (s) => getCountry(s)?.region);
+  const summary = near.length ? await getClimateSummary({ cities: near.map((c) => c.slug) }) : null;
+  const neighbours = near
+    .filter((c) => summary?.get(c.slug)?.monthly_data?.length)
+    .map((c) => ({ slug: c.slug, name: c.name, names: c.names, href: reg.cityPath(c.slug), km: c.km, sameCountry: c.sameCountry, monthly: summary.get(c.slug).monthly_data }));
+  const insights = {
+    facts: cityFacts(data.monthly_data, { coastal: typeof city.tags?.coastal === 'boolean' ? city.tags.coastal : null }),
+    neighbours,
+    months: peakMonths(data.monthly_data, 2),
+  };
+
   const t = await getT(p.lang);
   const crumbs = [
     { name: t('nav.home'), path: '/' },
@@ -84,6 +99,7 @@ export default async function CityByMonthPage({ params }) {
         crumbs={crumbs}
         monthHref={(m) => reg.monthPath(city.slug, m)}
         others={others}
+        insights={insights}
         years={yearsOf(data)}
         geo={city}
         tripHref={`/trip-planner?city=${city.slug}`}

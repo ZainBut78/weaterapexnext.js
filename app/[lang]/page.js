@@ -29,6 +29,7 @@ import { DEFAULT_CITY } from '@/config/defaults';
 import { getT } from '@/i18n/server';
 import ClientMessages from '@/i18n/ClientMessages';
 import { HOME_NAMESPACES } from '@/i18n/namespaces';
+import FreeLimitModal from '@/components/FreeLimitModal';
 
 // Perf (Oct 2026): pehli screen (weather card, forecast, map heading) server
 // HTML mein — default shehar ka data yahin. 10 min ISR (current weather).
@@ -89,6 +90,7 @@ export default async function HomePage({ params }) {
             <ForecastTable />
           </HydrationBoundary>
           <PopularDestinations />
+          <FreeLimitModal />
         </ClientMessages>
         {/* Mahine ke hisaab se badalta hai (Dec 2026): abhi + agle 2 mahine, ISR */}
         <SeasonalPicks lang={lang} />

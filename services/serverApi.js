@@ -21,9 +21,16 @@ const API_INTERNAL_URL = (process.env.API_INTERNAL_URL || 'http://127.0.0.1:8000
 // bundle mein kabhi nahi jati. Khaali ho to header nahi bheja jata.
 const INTERNAL_KEY = process.env.BACKEND_INTERNAL_KEY || '';
 
-// Backend jawab na de to itne second baad chhor do (SEO fixes Oct 2026) —
-// pehle koi timeout nahi tha, latka hua backend page ko bhi latka deta.
-const TIMEOUT_MS = Number(process.env.BACKEND_TIMEOUT_MS || 15000);
+// Backend jawab na de to itne second baad chhor do (SEO recovery Dec 2026:
+// 15s → 8s + 1 retry). Googlebot ko lamba latka hua page 5XX jaisa lagta hai;
+// chhota timeout + ek dobara koshish aksar ek waqti jhatka par kar leti hai.
+const TIMEOUT_MS = Number(process.env.BACKEND_TIMEOUT_MS || 8000);
+const RETRIES = Number(process.env.BACKEND_RETRIES ?? 1);
+const RETRY_DELAY_MS = 300;
+// Sirf yeh status dobara try hote hain (gateway / overload). 4xx aur 500
+// (asal code ghalti) dobara bhi wahi denge — retry bekaar.
+const RETRY_STATUS = new Set([502, 503, 504]);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Backend ke baghair faisla nahi ho sakta: page 5xx de, Next isay cache nahi karta. */
 export function backendDownError(what) {
@@ -40,17 +47,22 @@ export function backendDownError(what) {
 export async function serverGet(path, { params, revalidate = 3600, tags, noStore = false } = {}) {
   const qs = params ? `?${new URLSearchParams(params)}` : '';
   let res;
-  try {
-    res = await fetch(`${API_INTERNAL_URL}${path}${qs}`, {
-      ...(noStore ? { cache: 'no-store' } : { next: { revalidate, ...(tags ? { tags } : {}) } }),
-      headers: INTERNAL_KEY ? { Accept: 'application/json', 'X-Internal-Key': INTERNAL_KEY } : { Accept: 'application/json' },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-  } catch (e) {
-    const err = new Error(`Backend unreachable for ${path}: ${e.name}`);
-    err.status = 503;
-    err.backendDown = true;
-    throw err;
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      res = await fetch(`${API_INTERNAL_URL}${path}${qs}`, {
+        ...(noStore ? { cache: 'no-store' } : { next: { revalidate, ...(tags ? { tags } : {}) } }),
+        headers: INTERNAL_KEY ? { Accept: 'application/json', 'X-Internal-Key': INTERNAL_KEY } : { Accept: 'application/json' },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+    } catch (e) {
+      if (attempt < RETRIES) { await sleep(RETRY_DELAY_MS); continue; }
+      const err = new Error(`Backend unreachable for ${path}: ${e.name}`);
+      err.status = 503;
+      err.backendDown = true;
+      throw err;
+    }
+    if (RETRY_STATUS.has(res.status) && attempt < RETRIES) { await sleep(RETRY_DELAY_MS); continue; }
+    break;
   }
   if (res.status === 404) return null;
   if (!res.ok) {

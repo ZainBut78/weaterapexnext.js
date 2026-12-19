@@ -3,12 +3,13 @@
 //
 //   /sitemap.xml                → <sitemapindex> (robots.txt isi ko batata hai)
 //   /sitemap/static.xml         → home, tools, about, terms, privacy
-//   /sitemap/blog.xml           → /blog + har post (lastmod = updated_at)
+//   /sitemap/blog.xml           → /blog + har post (lastmod = max(updated_at, published_at))
 //   /sitemap/places.xml         → /weather, country hubs, city pages
 //   /sitemap/months-<n>.xml     → month pages, 1,000 per file
 //
 //  lastmod sach (owner review, Oct 2026 — deploy par KABHI nahi badalta):
-//   • blog = post ka updated_at
+//   • blog = max(updated_at, published_at) — scheduled post ka updated_at publish se
+//     pehle ka hota hai; live hone ki tareekh baad ki (SEO recovery, Dec 2026)
 //   • city page = us shehar ke climate data ki aakhri tabdeeli (backend
 //     cities index `climate_updated_at`; purana backend → DATA_PERIOD_DATE)
 //   • month page = wahi, ya travel note ki "facts reviewed" (jo nayi ho);
@@ -130,6 +131,8 @@ function noteDate(citySlug, monthSlug) {
 }
 
 const max = (a, b) => (!a ? b : !b ? a : (a > b ? a : b));
+// Post ki asal aakhri tabdeeli: scheduled post ka updated_at publish se pehle ka (STEP 4)
+const postDate = (p) => max(p.updated_at && isoDay(p.updated_at), p.published_at && isoDay(p.published_at)) || null;
 
 export async function staticEntries() {
   return STATIC_PAGES.map(([p, lastmod]) => ({ path: p, lastmod }));
@@ -137,7 +140,7 @@ export async function staticEntries() {
 
 export async function blogEntries() {
   const posts = await allPosts();
-  const items = posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updated_at || p.published_at || null }));
+  const items = posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: postDate(p) }));
   const newest = items.reduce((a, i) => max(a, i.lastmod && isoDay(i.lastmod)), null);
   return [{ path: '/blog', lastmod: newest || '2026-10-18' }, ...items];
 }
@@ -235,7 +238,7 @@ export async function langStaticEntries(lang) {
 export async function langBlogEntries(lang) {
   const posts = await allPosts(lang);
   if (!posts.length) return [];
-  const items = posts.map((p) => ({ path: localePath(lang, `/blog/${p.slug}`), lastmod: p.updated_at || p.published_at || null }));
+  const items = posts.map((p) => ({ path: localePath(lang, `/blog/${p.slug}`), lastmod: postDate(p) }));
   const newestPost = items.reduce((a, i) => max(a, i.lastmod && isoDay(i.lastmod)), null);
   return [{ path: localePath(lang, '/blog'), lastmod: newestPost }, ...items];
 }

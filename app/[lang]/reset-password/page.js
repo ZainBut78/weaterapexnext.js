@@ -17,7 +17,7 @@ export default async function ResetPasswordPage({ params, searchParams }) {
   const { lang } = await params;
   const { token } = await searchParams;
   return (
-    <ClientMessages lang={lang} ns={['auth']}>
+    <ClientMessages lang={lang} ns={['auth', 'errors']}>
       <ResetPassword token={/^[0-9a-f]{64}$/.test(token || '') ? token : ''} />
     </ClientMessages>
   );

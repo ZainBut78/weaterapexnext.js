@@ -20,8 +20,9 @@ import UnitTempShort from './UnitTempShort';
 import { UnitTemp } from './UnitText';
 import { pexelsSized, pexelsSrcSet } from '@/utils/pexels';
 import { MONTHS, annualMeanHigh, rowFor, visitVerdict } from '@/utils/climateMath';
-import { cityName, countryName } from '@/i18n/places';
+import { cityName, countryName, inCountry } from '@/i18n/places';
 import { climateText } from './text';
+import CountryInsights from './CountryInsights';
 
 // Halka rang-scale (average high °C) — sirf pas-e-manzar, text hamesha parha jaye
 function heat(c) {
@@ -186,6 +187,9 @@ export default function CountryClimate({ country, cities: citiesIn, histories, c
           </div>
         </section>
         )}
+
+        {/* SEO recovery (Dec 2026): shehron ka muqabla + climate patterns (sirf data se) */}
+        {loaded.length > 0 && <CountryInsights cities={loaded} histories={histories} L={L} countryN={countryN} inC={inCountry(lang, country)} lang={lang} />}
 
         {/* Best months */}
         {bestMonths.length > 0 && (

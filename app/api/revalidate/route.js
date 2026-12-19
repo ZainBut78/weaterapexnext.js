@@ -63,10 +63,12 @@ export async function POST(request) {
   if ((!paths.length && !tags.length) || bad.length) {
     return Response.json({ revalidated: false, error: 'invalid paths/tags', bad }, { status: 400 });
   }
-  // Blog: agla visitor foran naya. Data (cities, history, summary): 'max', purana page chalta
-  // rehta hai aur peeche naya banta hai. expire: 0 par har page ruk kar banta tha, aur backend
-  // us waqt band ho to poori site 5xx (cities tag har page par hai).
-  for (const t of tags) revalidateTag(t, t.startsWith('blog') ? { expire: 0 } : 'max');
+  // Blog: badli hui post (blog:<slug>, blog:<lang>:<slug>) foran naya — agla visitor naya
+  // dekhe. Aam 'blog' tag (har post + list + blog sitemap par) — SEO recovery (Dec 2026):
+  // ab 'max' (SWR): list / sitemap ek request baad naye. Pehle expire: 0 tha: ek post save =
+  // saari ~560 blog pages expire, aur us ke baad backend band ho to stale ki jagah 5XX.
+  // Data (cities, history, summary): 'max', purana page chalta rehta hai, peeche naya banta hai.
+  for (const t of tags) revalidateTag(t, t.startsWith('blog:') ? { expire: 0 } : 'max');
   // i18n (Oct 2026): pages app/[lang]/ mein — English bhi andar se /en/...
   // Bina prefix path (/blog/x) → har zaban ka path. Prefix wala (/de/blog/y,
   // blog tarjuma) → sirf wahi. Sitemaps root par hain (zaban nahi).

@@ -7,13 +7,15 @@
 //   • Title/description `generateMetadata` se (purana Helmet).
 //   • Post na mile → notFound() = asli HTTP 404 (pehle 200 ke sath
 //     "Post not found" dikhta tha).
-//   • SEO fixes (Oct 2026): page ka HTML ISR cache NAHI. Wajah: koi post
-//     publish se pehle link ho jati to us slug ka 404 ISR mein (SWR 1 saal)
-//     cache ho jata; publish ke baad bhi purana "not found" (soft 404).
-//     Ab: mili hui post ka DATA 5 min cache (fetch revalidate 300, tag
-//     `blog:<slug>` — Django publish par /api/revalidate yeh tag saaf
-//     karta hai). Next sirf 200 jawab cache karta hai → ghalat slug har
-//     dafa asli 404 + no-store; post publish/schedule hote hi dikhti hai.
+//   • SEO recovery (Dec 2026): page wapas ISR par (revalidate 1 ghanta).
+//     force-dynamic (Oct 2026) har Googlebot hit par backend tak jata tha —
+//     backend dheema/band = 5XX. Ab HTML cache se; backend fail ho to Next
+//     purana achha page hi deta hai (proxy.js outage gate: cache na ho to
+//     503 + Retry-After). Save/publish/delete par Django /api/revalidate
+//     `blog:<slug>` tag + path saaf karta hai → foran naya. Oct 2026 wali
+//     soft-404 fikr: tab SWR 1 saal tha; ab expireTime 30 din aur revalidate
+//     1 ghanta → scheduled post ka pehle se cache hua 404 zyada se zyada
+//     ~1 ghanta (+ ek request) rehta hai.
 // ─────────────────────────────────────────────────────────────
 import Link from '@/components/LocaleLink';
 import { getT } from '@/i18n/server';
@@ -36,11 +38,17 @@ import BlogFaq from '@/components/blog/BlogFaq';
 import { FurtherReading, Sources } from '@/components/blog/BlogLinks';
 import { prepareBlogHtml } from '@/utils/blogHtml';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+// Build par koi post pehle se nahi banti (backend build par zaroori nahi);
+// pehli request par ban kar cache — city pages jaisa.
+export async function generateStaticParams() {
+  return [];
+}
 
 // generateMetadata aur page dono yahi call karte hain — Next.js ek hi
 // URL ki fetch ko ek request mein mila deta hai (backend ko 1 call).
-// Data 5 min cache (services/blogApi.js). i18n Phase 4: doosri zaban →
+// Data 1 ghanta cache (services/blogApi.js), publish/edit par tag se foran. i18n Phase 4: doosri zaban →
 // `?lang=` se us zaban ka published tarjuma (us zaban ka slug), warna 404.
 
 // Category ka naam (backend English) → zaban mein; map mein nahi → doosri zaban mein chhupa

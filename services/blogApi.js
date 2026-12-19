@@ -14,7 +14,10 @@ import { DEFAULT_LOCALE } from '@/i18n/config';
 export const NO_POSTS = { posts: [], total_pages: 1, current_page: 1, has_previous: false, has_next: false, languages: [DEFAULT_LOCALE] };
 
 const LIST_REVALIDATE = 600;
-const POST_REVALIDATE = 300;
+// Page ISR ke barabar (SEO recovery, Dec 2026) — chhota rakha to poora route
+// usi par revalidate hota (Next: sab se chhota revalidate). Edit/publish par
+// Django tag `blog:<slug>` saaf karta hai.
+const POST_REVALIDATE = 3600;
 
 /** Blog list ka ek page. Backend down → null (purana rawaiya). */
 export async function getBlogList(lang, page) {

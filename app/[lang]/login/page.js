@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
 export default async function LoginPage({ params }) {
   const { lang } = await params;
   return (
-    <ClientMessages lang={lang} ns={['auth']}>
+    <ClientMessages lang={lang} ns={['auth', 'errors']}>
       <SignIn />
     </ClientMessages>
   );

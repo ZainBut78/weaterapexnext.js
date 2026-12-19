@@ -22,7 +22,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from '@/context/AuthContext';
 import { CityProvider } from '@/context/CityContext';
 import { UnitsProvider } from '@/context/UnitsContext';
-import FreeLimitModal from '@/components/FreeLimitModal';
 
 export default function Providers({ children }) {
   // useState ke andar — taake har visitor ka apna QueryClient ho aur
@@ -48,8 +47,8 @@ export default function Providers({ children }) {
           {/* °C/°F + km/h/mph — poori site (audit 3.2) */}
           <UnitsProvider>
             {children}
-            {/* Free limit lagne par signup ka popup — har page par */}
-            <FreeLimitModal />
+            {/* FreeLimitModal (SEO recovery, Dec 2026): ab sirf home / trip planner /
+                events par, apne freeLimit messages ke saath (i18n/namespaces.js) */}
           </UnitsProvider>
         </CityProvider>
       </AuthProvider>

@@ -27,9 +27,10 @@ import { preload } from 'react-dom';
 import { MONTHS, rowFor, visitVerdict, yearExtremes, bestMonths } from '@/utils/climateMath';
 import { SITE_URL } from '@/utils/seo';
 import { localePath } from '@/i18n/config';
-import { cityName, countryName, inCity } from '@/i18n/places';
+import { cityName, countryName, inCity, inCountry } from '@/i18n/places';
 import { climateText } from './text';
 import EmbedSection from './EmbedSection';
+import CityInsights from './CityInsights';
 
 // Purane Section 1 wali packing (wahi qawaid) — text zaban ki file se (L.cityPacking[key])
 function packingFor(monthly) {
@@ -76,7 +77,7 @@ export const VERDICT_STYLE = {
  */
 // lang (i18n Phase 1): sirf links/breadcrumb JSON-LD ke liye. Is page ki copy
 // (H1, intro, packing…) Phase 3 ke native templates mein tarjuma hogi.
-export default function CityByMonth({ data, city, country, photo, crumbs, monthHref, others, years, geo = {}, tripHref, related = null, lang = 'en' }) {
+export default function CityByMonth({ data, city, country, photo, crumbs, monthHref, others, years, geo = {}, tripHref, related = null, lang = 'en', insights = null }) {
   const L = climateText(lang);
   const monthly = data.monthly_data || [];
   const cityN = cityName(lang, city);
@@ -95,7 +96,6 @@ export default function CityByMonth({ data, city, country, photo, crumbs, monthH
     humidity: m.humidity,
   }));
   const withRain = monthly.filter((m) => typeof m.avg_rainfall === 'number');
-
   // Hero (LCP) tasveer <head> mein preload — HTML parse hone se pehle request
   // shuru; wahi srcset/sizes jo <img> par (perf, Oct 2026)
   if (photo) {
@@ -291,6 +291,22 @@ export default function CityByMonth({ data, city, country, photo, crumbs, monthH
             </div>
             <MonthlyTable monthly={monthly} />
           </div>
+
+          {/* SEO recovery (Dec 2026): shehar ke apne data se — saal ki jhalak, pas ke
+              shehar, mausam-war kapre. Monthly table ke baad; purane blocks wahi tarteeb. */}
+          {insights && (
+            <CityInsights
+              monthly={monthly}
+              facts={insights.facts}
+              neighbours={insights.neighbours}
+              months={insights.months}
+              L={L}
+              cityN={cityN}
+              countryN={countryN}
+              inC={inCountry(lang, country)}
+              lang={lang}
+            />
+          )}
 
           <div className="bg-[#EFF6FF] rounded-2xl p-6 sm:p-8">
             <div className="flex items-center gap-2 mb-1">

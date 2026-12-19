@@ -17,7 +17,7 @@ import { LOCALES, isLocale } from '@/i18n/config';
 import { enabledLocales, getDictionary, getT } from '@/i18n/server';
 import { pickNamespaces } from '@/i18n/translate';
 import { I18nProvider } from '@/i18n/client';
-import { CLIENT_NAMESPACES } from '@/i18n/namespaces';
+import { CLIENT_NAMESPACES, ERROR_PAGE_KEYS } from '@/i18n/namespaces';
 
 // i18n (Oct 2026): yeh ROOT layout hai, app/[lang] ke andar — `lang` root
 // param. Sirf 6 zabanein; baqi koi bhi /xx yahan pohanchta hi nahi (proxy
@@ -64,7 +64,12 @@ export const viewport = {
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const messages = pickNamespaces(getDictionary(lang), CLIENT_NAMESPACES);
+  const dict = getDictionary(lang);
+  // errors: sirf error.js ki keys (i18n/namespaces.js) — api.* wahi pages khud dete hain
+  const messages = {
+    ...pickNamespaces(dict, CLIENT_NAMESPACES),
+    errors: Object.fromEntries(ERROR_PAGE_KEYS.map((k) => [k, dict.errors?.[k]]).filter(([, v]) => v !== undefined)),
+  };
   // Bahar ki tasveerein jaldi: city/home photos (Pexels) aur blog images
   // (api.weatherapex.com/media) — DNS + TLS pehle se (perf fixes Oct 2026)
   preconnect('https://images.pexels.com');
